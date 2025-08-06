@@ -1,0 +1,1060 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BGarsaofisim - Güvenilir Emlak Danışmanınız</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #ffd700, #ffed4a);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2c3e50;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #e67e22;
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .mobile-menu span {
+            width: 25px;
+            height: 3px;
+            background: #2c3e50;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(255, 215, 0, 0.9), rgba(255, 237, 74, 0.9)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23f0f0f0" width="1200" height="600"/><polygon fill="%23ddd" points="0,600 400,200 800,300 1200,100 1200,600"/><polygon fill="%23ccc" points="0,600 300,400 600,350 900,250 1200,200 1200,600"/></svg>');
+            background-size: cover;
+            background-position: center;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            background: #e67e22;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            background: #d35400;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Search Section */
+        .search-section {
+            background: white;
+            padding: 3rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .search-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            align-items: end;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .form-group select,
+        .form-group input {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group select:focus,
+        .form-group input:focus {
+            outline: none;
+            border-color: #ffd700;
+        }
+
+        .search-button {
+            background: #ffd700;
+            color: #2c3e50;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .search-button:hover {
+            background: #ffed4a;
+            transform: translateY(-1px);
+        }
+
+        /* Property Listings */
+        .listings-section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            margin-bottom: 3rem;
+        }
+
+        .property-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .property-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .property-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .property-image {
+            height: 250px;
+            background: linear-gradient(45deg, #ffd700, #ffed4a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2c3e50;
+            font-size: 3rem;
+            position: relative;
+            overflow-y: hidden;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;/* Snap’ı etkinleştir */
+           scroll-behavior: smooth;     /* Pürüzsüz kaydırma */
+
+        }   
+
+        .property-image img {
+            flex: 0 0 100%;              /* Her resim tam konteyner genişliğinde */
+            scroll-snap-align: start;    /* Her resim başlangıcına snap yap */
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .no-image {
+            font-size: 3rem;
+        }
+
+        .property-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .badge-sale {
+            background-color: #e74c3c;
+        }
+
+        .badge-rent {
+            background-color: #3498db;
+        }
+
+        .property-content {
+            padding: 1.5rem;
+        }
+
+        .property-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+
+        .property-location {
+            color: #7f8c8d;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .property-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .property-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #e67e22;
+            margin-bottom: 1rem;
+        }
+
+        .property-button {
+            width: 100%;
+            background: #ffd700;
+            color: #2c3e50;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .property-button:hover {
+            background: #ffed4a;
+        }
+
+        /* Show All Button Styles */
+        .show-all-button-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .show-all-btn {
+            background: #ffd700;
+            color: #2c3e50;
+            padding: 12px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .show-all-btn:hover {
+            background: #ffed4e;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        /* All Properties Section Animation */
+        .all-properties {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out;
+        }
+
+        .all-properties.show {
+            max-height: 5000px;
+        }
+
+        /* Services Section */
+        .services-section {
+            background: white;
+            padding: 4rem 0;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 15px;
+            background: #f8f9fa;
+            transition: all 0.3s;
+        }
+
+        .service-card:hover {
+            background: #ffd700;
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #e67e22;
+        }
+
+        .service-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 4rem 0;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #ffd700;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-form {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 15px;
+        }
+
+        .contact-form h3 {
+            margin-bottom: 1.5rem;
+            color: #ffd700;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 1rem;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.9);
+        }
+
+        .contact-form button {
+            background: #ffd700;
+            color: #2c3e50;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .contact-form button:hover {
+            background: #ffed4a;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a252f;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: flex;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+
+            .property-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #000;
+        }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #7f8c8d;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <a href="#" class="logo">🏠 BGArsaOfisimGayrimenkul</a>
+            <ul class="nav-links">
+                <li><a href="#ana-sayfa">Ana Sayfa</a></li>
+                <li><a href="#ilanlar">İlanlar</a></li>
+                <li><a href="#hakkimizda">Hakkımızda</a></li>
+                <li><a href="#hizmetler">Hizmetler</a></li>
+                <li><a href="#iletisim">İletişim</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="ana-sayfa">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Hayalinizdeki Gayrimenkulu Bulun</h1>
+                <p>1998'den itibaren gelen deneyimle, size en uygun emlak seçeneklerini sunuyoruz.
+                   Güvenilir, profesyonel ve müşteri odaklı hizmet anlayışımızla yanınızdayız.</p>
+                <a href="#ilanlar" class="cta-button">İlanları İncele</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="container">
+            <form class="search-form">
+                <div class="form-group">
+                    <label for="emlak-tipi">Emlak Tipi</label>
+                    <select id="emlak-tipi">
+                        <option value="">Seçiniz</option>
+                        <option value="daire">Daire</option>
+                        <option value="villa">Villa</option>
+                        <option value="arsa">Arsa</option>
+                        <option value="is-yeri">İş Yeri</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="islem-tipi">İşlem Tipi</label>
+                    <select id="islem-tipi">
+                        <option value="">Seçiniz</option>
+                        <option value="satilik">Satılık</option>
+                        <option value="kiralik">Kiralık</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="sehir">Şehir</label>
+                    <select id="sehir">
+                        <option value="">Seçiniz</option>
+                        <option value="istanbul">İstanbul</option>
+                        <option value="ankara">Ankara</option>
+                        <option value="izmir">İzmir</option>
+                        <option value="bursa">Bursa</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="min-fiyat">Min. Fiyat</label>
+                    <input type="number" id="min-fiyat" placeholder="Minimum fiyat">
+                </div>
+                <div class="form-group">
+                    <label for="max-fiyat">Max. Fiyat</label>
+                    <input type="number" id="max-fiyat" placeholder="Maksimum fiyat">
+                </div>
+                <div class="form-group">
+                    <button type="button" class="search-button" onclick="searchProperties()">🔍 Ara</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Property Listings - TEK İLAN BÖLÜMÜ -->
+    <section class="listings-section" id="ilanlar">
+        <div class="container">
+            <h2 class="section-title">Öne Çıkan İlanlar</h2>
+            <p class="section-subtitle">Sizin için seçtiğimiz en popüler emlak ilanları</p>
+            
+            <!-- Öne çıkan ilanlar (ilk 6) -->
+            <div class="property-grid" id="featuredPropertiesContainer">
+                <!-- Öne çıkan ilanlar buraya dinamik olarak yüklenecek -->
+            </div>
+            
+            <!-- Tümü butonu -->
+            <div class="show-all-button-container">
+                <button id="showAllButton" class="show-all-btn">Tümü</button>
+            </div>
+            
+            <!-- Tüm ilanlar bölümü -->
+            <div class="all-properties" id="allPropertiesSection">
+                <div class="property-grid" id="allPropertiesContainer">
+                    <!-- Tüm ilanlar buraya dinamik olarak yüklenecek -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="hizmetler">
+        <div class="container">
+            <h2 class="section-title">Hizmetlerimiz</h2>
+            <p class="section-subtitle">Size sunduğumuz profesyonel emlak hizmetleri</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🏠</div>
+                    <h3 class="service-title">Emlak Danışmanlığı</h3>
+                    <p>Uzman kadromuzla size en uygun emlak seçeneklerini buluyoruz.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">💰</div>
+                    <h3 class="service-title">Değerleme Hizmeti</h3>
+                    <p>Profesyonel ekspertiz ile gayrimenkulünüzün gerçek değerini belirliyoruz.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">📋</div>
+                    <h3 class="service-title">Hukuki Destek</h3>
+                    <p>Satış ve kiralama süreçlerinde tam hukuki destek sağlıyoruz.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">🔍</div>
+                    <h3 class="service-title">Emlak Arama</h3>
+                    <p>İstediğiniz kriterlere uygun emlakları sizin için araştırıp buluyoruz.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="iletisim">
+        <div class="container">
+            <h2 class="section-title">İletişim</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Bizimle İletişime Geçin</h3>
+                    <div class="contact-item">
+                        <span>📞</span>
+                        <div>
+                            <strong>Telefon:</strong><br>
+                            +90 532 784 33 30<br>
+                            +90 531 405 91 44<br>
+                            +90 544 975 95 44<br>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span>📧</span>
+                        <div>
+                            <strong>E-posta:</strong><br>
+                            bgarsaofisim@gmail.com
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span>📍</span>
+                        <div>
+                            <strong>Adres:</strong><br>
+                            Ovayenice Mah, Çatalca Cad. No:179A<br>
+                            Çatalca/İstanbul
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span>🕒</span>
+                        <div>
+                            <strong>Çalışma Saatleri:</strong><br>
+                            Her Gün: 09:00 - 19:00
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d96210.43308508895!2d28.267955197265625!3d41.10010909999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14b5430e52c6ba89%3A0xc28b9d8f265799ec!2sBG%20Arsaofisim!5e0!3m2!1str!2str!4v1754336334713!5m2!1str!2str" 
+                        width="100%" 
+                        height="450" 
+                        style="border:0; border-radius: 10px;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 BGArsaOfisim - Tüm hakları saklıdır.</p>
+            <a href="admin-login.html" style="color: #666; text-decoration: none; font-size: 12px;">Admin Girişi</a>
+        </div>
+    </footer>
+
+    <!-- Property Details Modal -->
+    <div id="propertyModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modal-body">
+                <!-- Property details will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // İlanları yükleme fonksiyonu
+        function loadProperties() {
+            const featuredContainer = document.getElementById('featuredPropertiesContainer');
+            const allContainer = document.getElementById('allPropertiesContainer');
+            let properties = JSON.parse(localStorage.getItem('properties') || '[]');
+            
+            // İlanları tarihe göre sırala (en yeni en üstte)
+            properties.sort((a, b) => b.timestamp - a.timestamp);
+            
+            if (properties.length === 0) {
+                featuredContainer.innerHTML = `
+                    <div class="empty-state">
+                        <h3>Henüz İlan Bulunmuyor</h3>
+                        <p>Admin panelinden yeni ilanlar ekleyebilirsiniz.</p>
+                    </div>
+                `;
+                allContainer.innerHTML = '';
+                return;
+            }
+            
+            // Öne çıkan ilanları göster (ilk 6)
+            const featuredProperties = properties.slice(0, 6);
+            featuredContainer.innerHTML = featuredProperties.map(property => createPropertyCard(property)).join('');
+            
+            // Tüm ilanları hazırla
+            allContainer.innerHTML = properties.map(property => createPropertyCard(property)).join('');
+        }
+
+        // İlan kartı oluşturma fonksiyonu
+        function createPropertyCard(property) {
+            return `
+                <div class="property-card" onclick="showPropertyDetails(${property.id})">
+                    <div class="property-image">
+                        ${property.images && property.images.length > 0 ? 
+                            `<img src="${property.images[0]}" alt="${property.title}">` : 
+                            '<div class="no-image">🏠</div>'
+                        }
+                        ${property.images && property.images.length > 0 
+                            ? property.images.map(src => 
+                                `<img src="${src}" alt="${property.title}">`
+                            ).join('')
+                        : '<div class="no-image">🏠</div>'
+                        }
+
+
+
+                        <div class="property-badge ${property.type === 'satilik' ? 'badge-sale' : 'badge-rent'}">
+                            ${property.type === 'satilik' ? 'Satılık' : 'Kiralık'}
+                        </div>
+                    </div>
+                    <div class="property-content">
+                        <h3 class="property-title">${property.title}</h3>
+                        <p class="property-location">📍 ${property.location}</p>
+                        <div class="property-details">
+                            ${property.features ? property.features.split('\n').slice(0, 3).map(feature => 
+                                `<span>${feature}</span>`
+                            ).join('') : ''}
+                        </div>
+                        <div class="property-price">
+                            ${property.type === 'satilik' ? 
+                                '₺' + Number(property.price).toLocaleString() : 
+                                '₺' + Number(property.price).toLocaleString() + '/ay'
+                            }
+                        </div>
+                        <button class="property-button">Detayları Gör</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // İlan detaylarını gösterme fonksiyonu
+        function showPropertyDetails(propertyId) {
+            const properties = JSON.parse(localStorage.getItem('properties') || '[]');
+            const property = properties.find(p => p.id === propertyId);
+            
+            if (!property) {
+                alert('İlan bulunamadı!');
+                return;
+            }
+
+            const modal = document.getElementById('propertyModal');
+            const modalBody = document.getElementById('modal-body');
+            
+            modalBody.innerHTML = `
+                <h2>${property.title}</h2>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin: 1rem 0; flex-wrap: wrap;">
+                    <span style="background: ${property.type === 'satilik' ? '#e74c3c' : '#3498db'}; color: white; padding: 5px 15px; border-radius: 20px; font-weight: bold;">
+                        ${property.type === 'satilik' ? 'Satılık' : 'Kiralık'}
+                    </span>
+                    <span style="font-size: 1.5rem; font-weight: bold; color: #e67e22;">
+                        ${property.type === 'satilik' ? 
+                            '₺' + Number(property.price).toLocaleString() : 
+                            '₺' + Number(property.price).toLocaleString() + '/ay'
+                        }
+                    </span>
+                </div>
+                <p style="color: #7f8c8d; margin-bottom: 1rem;"><strong>📍 ${property.location}</strong></p>
+                
+                ${property.images && property.images.length > 0 ? `
+                    <div style="margin: 1.5rem 0;">
+                        <img src="${property.images[0]}" alt="${property.title}" style="width: 100%; max-height: 300px; object-fit: cover; border-radius: 10px;">
+                    
+                    </div>
+                    
+                    <div style="margin: 1.5rem 0; display: flex; gap: 10px; overflow-x: auto;">
+                        ${property.images.map(url => 
+                            `<img src="${url}" alt="${property.title}" 
+                                style="width:100%; max-width:300px; object-fit:cover; border-radius:10px;">`
+                        ).join('')}
+                    </div>    
+                ` : ''}
+                
+                ${property.features ? `
+                    <h3 style="color: #2c3e50; margin: 1.5rem 0 1rem 0;">Özellikler</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem;">
+                        ${property.features.split('\n').map(feature => 
+                            `<span style="background: #ffd700; color: #2c3e50; padding: 5px 10px; border-radius: 15px; font-size: 0.9rem;">${feature}</span>`
+                        ).join('')}
+                    </div>
+                ` : ''}
+                
+                <div style="background: #2c3e50; color: white; padding: 1.5rem; border-radius: 10px; margin-top: 2rem;">
+                    <h3 style="color: #ffd700; margin-bottom: 1rem;">İletişim</h3>
+                    <p style="margin-bottom: 0.5rem;"><strong>Arsaofisim</strong></p>
+                    <p style="margin-bottom: 1rem;">📞 +90 532 784 33 30</p>
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <button onclick="callAgent('+90 532 784 33 30')" style="background: #ffd700; color: #2c3e50; border: none; padding: 10px 20px; border-radius: 5px; font-weight: bold; cursor: pointer;">📞 Ara</button>
+                        <button onclick="contactAgent()" style="background: #27ae60; color: white; border: none; padding: 10px 20px; border-radius: 5px; font-weight: bold; cursor: pointer;">💬 Mesaj Gönder</button>
+                    </div>
+                </div>
+            `;
+            
+            modal.style.display = 'block';
+        }
+
+        // Arama fonksiyonu
+        function searchProperties() {
+            const emlakTipi = document.getElementById('emlak-tipi').value;
+            const islemTipi = document.getElementById('islem-tipi').value;
+            const sehir = document.getElementById('sehir').value;
+            const minFiyat = Number(document.getElementById('min-fiyat').value);
+            const maxFiyat = Number(document.getElementById('max-fiyat').value);
+
+            const properties = JSON.parse(localStorage.getItem('properties') || '[]');
+            let filteredProperties = properties.filter(property => {
+                let match = true;
+
+                // Emlak tipi kontrolü
+                if (emlakTipi) {
+                    const title = property.title.toLowerCase();
+                    if (emlakTipi === 'daire' && !title.includes('daire')) match = false;
+                    if (emlakTipi === 'villa' && !title.includes('villa')) match = false;
+                    if (emlakTipi === 'arsa' && !title.includes('arsa')) match = false;
+                    if (emlakTipi === 'is-yeri' && (!title.includes('ofis') && !title.includes('iş') && !title.includes('mağaza'))) match = false;
+                }
+
+                // İşlem tipi kontrolü
+                if (islemTipi && property.type !== islemTipi) match = false;
+
+                // Şehir kontrolü
+                if (sehir && !property.location.toLowerCase().includes(sehir.toLowerCase())) match = false;
+
+                // Fiyat kontrolü
+                const price = Number(property.price);
+                if (minFiyat && price < minFiyat) match = false;
+                if (maxFiyat && price > maxFiyat) match = false;
+
+                return match;
+            });
+
+            // Filtrelenmiş sonuçları göster
+            const featuredContainer = document.getElementById('featuredPropertiesContainer');
+            const allContainer = document.getElementById('allPropertiesContainer');
+            
+            if (filteredProperties.length === 0) {
+                featuredContainer.innerHTML = `
+                    <div class="empty-state">
+                        <h3>Arama Kriterlerinize Uygun İlan Bulunamadı</h3>
+                        <p>Farklı kriterler deneyebilirsiniz.</p>
+                    </div>
+                `;
+                allContainer.innerHTML = '';
+            } else {
+                const featured = filteredProperties.slice(0, 6);
+                featuredContainer.innerHTML = featured.map(property => createPropertyCard(property)).join('');
+                allContainer.innerHTML = filteredProperties.map(property => createPropertyCard(property)).join('');
+            }
+
+            // Sonuçlara scroll
+            document.getElementById('ilanlar').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Telefon arama fonksiyonu
+        function callAgent(phone) {
+            window.location.href = `tel:${phone}`;
+        }
+
+        // İletişim fonksiyonu
+        function contactAgent() {
+            alert('İletişim bilgileri için aşağıdaki İletişim bölümünü kullanabilirsiniz.');
+            document.getElementById('iletisim').scrollIntoView({ behavior: 'smooth' });
+            closeModal();
+        }
+
+        // Modal kapatma fonksiyonu
+        function closeModal() {
+            document.getElementById('propertyModal').style.display = 'none';
+        }
+
+        // Sayfa yüklendiğinde çalışacak kodlar
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProperties();
+            
+            // Tümü butonu event listener
+            document.getElementById('showAllButton').addEventListener('click', function() {
+                const allPropertiesSection = document.getElementById('allPropertiesSection');
+                const button = this;
+                
+                if (!allPropertiesSection.classList.contains('show')) {
+                    allPropertiesSection.classList.add('show');
+                    button.textContent = 'Daha Az Göster';
+                } else {
+                    allPropertiesSection.classList.remove('show');
+                    button.textContent = 'Tümü';
+                }
+            });
+
+            // Modal event listeners
+            document.querySelector('.close').onclick = closeModal;
+            window.onclick = function(event) {
+                const modal = document.getElementById('propertyModal');
+                if (event.target === modal) {
+                    closeModal();
+                }
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        });
+
+        // LocalStorage değişikliklerini dinle (admin panelinden eklenen ilanları otomatik yükle)
+        window.addEventListener('storage', function(e) {
+            if (e.key === 'properties') {
+                loadProperties();
+            }
+        });
+
+        // Sayfa focus olduğunda ilanları yenile (aynı tarayıcıda admin panel kullanımı için)
+        window.addEventListener('focus', function() {
+            loadProperties();
+        });
+
+        // Add some animations on scroll
+        function animateOnScroll() {
+            const cards = document.querySelectorAll('.property-card, .service-card');
+            cards.forEach(card => {
+                const cardTop = card.getBoundingClientRect().top;
+                const cardBottom = card.getBoundingClientRect().bottom;
+                
+                if (cardTop < window.innerHeight && cardBottom > 0) {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }
+            });
+        }
+
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.property-card, .service-card');
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'all 0.6s ease';
+            });
+        });
+
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('load', animateOnScroll);
+
+        // Add loading effect for property cards
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                document.querySelectorAll('.property-card').forEach(card => {
+                    card.addEventListener('mouseenter', function() {
+                        this.style.transform = 'translateY(-8px) scale(1.02)';
+                    });
+                    
+                    card.addEventListener('mouseleave', function() {
+                        this.style.transform = 'translateY(0) scale(1)';
+                    });
+                });
+            }, 500);
+        });
+    </script>
+</body>
+</html> 
